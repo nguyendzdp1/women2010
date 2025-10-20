@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Background gradient animation */
+        @keyframes gradientShift {
+            0% { background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%); }
+            50% { background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ff1493 100%); }
+            100% { background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%); }
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            animation: gradientShift 6s ease infinite;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Scale pulse animation */
+        @keyframes scalePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Rotate animation */
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sparkle animation */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .slide-content {
+            animation: float 3s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .image-container {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+            animation: scalePulse 2s ease-in-out infinite;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff69b4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            animation: rotate360 8s linear infinite;
+            z-index: 1;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        .placeholder-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .name {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        .greeting {
+            font-size: 32px;
+            color: #fff;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        .message {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 600px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+            font-style: italic;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.6;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .decoration-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .decoration-2 { top: 15%; right: 8%; animation-delay: 0.5s; }
+        .decoration-3 { bottom: 15%; left: 10%; animation-delay: 1s; }
+        .decoration-4 { bottom: 10%; right: 5%; animation-delay: 1.5s; }
+
+        /* Sparkles */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        /* Navigation buttons */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            font-size: 30px;
+            padding: 20px 25px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* Dots navigation */
+        .dots-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .dot.active {
+            background: #fff;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Confetti effect */
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            pointer-events: none;
+            animation: confetti-fall 3s ease-in forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name { font-size: 36px; }
+            .greeting { font-size: 24px; }
+            .message { font-size: 16px; }
+            .image-container { width: 200px; height: 200px; }
+            .nav-button { padding: 15px 20px; font-size: 24px; }
+        }
+
+        /* Audio player styling */
+        .audio-player {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        audio {
+            width: 200px;
+            height: 30px;
+        }
+
+        /* <CHANGE> Intro slide styling */
+        .intro-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .intro-title {
+            font-size: 64px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 3px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .intro-subtitle {
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .intro-message {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            font-style: italic;
+        }
+
+        .intro-names {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .start-button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .start-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- <CHANGE> Intro Slide -->
+        <div class="slide active">
+            <div class="sparkles" id="sparkles-0"></div>
+            <div class="decoration decoration-1">🌸</div>
+            <div class="decoration decoration-2">💐</div>
+            <div class="decoration decoration-3">🌹</div>
+            <div class="decoration decoration-4">✨</div>
+            
+            <div class="slide-content intro-slide">
+                <div class="intro-title">20/10</div>
+                <div class="intro-subtitle">Ngày Phụ Nữ Việt Nam</div>
+                <div class="intro-message">
+                    Một ngày đặc biệt để tôi gửi lời chúc tốt đẹp nhất đến những phụ nữ tuyệt vời trong cuộc sống của tôi. 
+                    Các bạn là những người phụ nữ mạnh mẽ, thông minh, tràn đầy sức sống và yêu thương.
+                </div>
+                <div class="intro-names">
+                    Chị em của em Nguyên đẹp dai 20/10 vui vẻ nhé! ❤️
+                </div>
+                <button class="start-button" onclick="changeSlide(1)">Bắt Đầu ➜</button>
+            </div>
+        </div>
+
+        <!-- Slide 1: Nhi -->
+        <div class="slide">
+            <div class="sparkles" id="sparkles-1"></div>
+            <div class="decoration decoration-1">🌸</div>
+            <div class="decoration decoration-2">💐</div>
+            <div class="decoration decoration-3">🌹</div>
+            <div class="decoration decoration-4">✨</div>
+            
+            <div class="slide-content">
+                <div class="image-container">
+                    <img src="images/nhi.jpg" alt="Nhi" onerror="this.style.display='none'">
+                    <span class="placeholder-text" id="placeholder-1">Ảnh của Nhi</span>
+                </div>
+                <div class="name">Nhi</div>
+                <div class="greeting">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+                <div class="message">
+                    Nhi yêu quý, ngày hôm nay là ngày để tôi gửi lời chúc tốt đẹp nhất đến bạn. 
+                    Chúc bạn luôn tỏa sáng như những bông hoa xuân, mỉm cười rạng rỡ mỗi ngày, 
+                    và thành công trong mọi điều bạn theo đuổi. Bạn là một phụ nữ tuyệt vời! 💕
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Liên -->
+        <div class="slide">
+            <div class="sparkles" id="sparkles-2"></div>
+            <div class="decoration decoration-1">💐</div>
+            <div class="decoration decoration-2">🌹</div>
+            <div class="decoration decoration-3">✨</div>
+            <div class="decoration decoration-4">🌸</div>
+            
+            <div class="slide-content">
+                <div class="image-container">
+                    <img src="images/lien.jpg" alt="Liên" onerror="this.style.display='none'">
+                    <span class="placeholder-text" id="placeholder-2">Ảnh của Liên</span>
+                </div>
+                <div class="name">Liên</div>
+                <div class="greeting">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+                <div class="message">
+                    Liên thân yêu, bạn là một phụ nữ mạnh mẽ, thông minh và tràn đầy sức sống. 
+                    Ngày 20/10 này, tôi muốn gửi lời cảm ơn vì tất cả những gì bạn đã làm. 
+                    Chúc bạn luôn hạnh phúc, khỏe mạnh và đạt được tất cả những ước mơ của mình! 🌺
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Ngân -->
+        <div class="slide">
+            <div class="sparkles" id="sparkles-3"></div>
+            <div class="decoration decoration-1">🌹</div>
+            <div class="decoration decoration-2">✨</div>
+            <div class="decoration decoration-3">🌸</div>
+            <div class="decoration decoration-4">💐</div>
+            
+            <div class="slide-content">
+                <div class="image-container">
+                    <img src="images/ngan.jpg" alt="Ngân" onerror="this.style.display='none'">
+                    <span class="placeholder-text" id="placeholder-3">Ảnh của Ngân</span>
+                </div>
+                <div class="name">Ngân</div>
+                <div class="greeting">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+                <div class="message">
+                    Ngân yêu dấu, bạn là một phụ nữ tuyệt vời với trái tim vàng và tâm hồn cao quý. 
+                    Ngày 20/10 này, tôi chúc bạn luôn tự tin, luôn yêu thương bản thân, 
+                    và tiếp tục tỏa sáng với vẻ đẹp từ bên trong. Bạn xứng đáng có tất cả điều tốt đẹp! 💖
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Linh -->
+        <div class="slide">
+            <div class="sparkles" id="sparkles-4"></div>
+            <div class="decoration decoration-1">✨</div>
+            <div class="decoration decoration-2">🌸</div>
+            <div class="decoration decoration-3">💐</div>
+            <div class="decoration decoration-4">🌹</div>
+            
+            <div class="slide-content">
+                <div class="image-container">
+                    <img src="images/linh.jpg" alt="Linh" onerror="this.style.display='none'">
+                    <span class="placeholder-text" id="placeholder-4">Ảnh của Linh</span>
+                </div>
+                <div class="name">Linh</div>
+                <div class="greeting">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+                <div class="message">
+                    Linh thân thiết, bạn là một phụ nữ đặc biệt với sự dịu dàng và sức mạnh. 
+                    Ngày hôm nay, tôi muốn nhắc nhở bạn rằng bạn rất quan trọng và được yêu thương. 
+                    Chúc bạn luôn vui vẻ, thành công và tìm thấy hạnh phúc trong mỗi khoảnh khắc! 🌷
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Hương -->
+        <div class="slide">
+            <div class="sparkles" id="sparkles-5"></div>
+            <div class="decoration decoration-1">🌸</div>
+            <div class="decoration decoration-2">💐</div>
+            <div class="decoration decoration-3">🌹</div>
+            <div class="decoration decoration-4">✨</div>
+            
+            <div class="slide-content">
+                <div class="image-container">
+                    <img src="images/huong.jpg" alt="Hương" onerror="this.style.display='none'">
+                    <span class="placeholder-text" id="placeholder-5">Ảnh của Hương</span>
+                </div>
+                <div class="name">Hương</div>
+                <div class="greeting">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+                <div class="message">
+                    Hương yêu quý, bạn là một phụ nữ tuyệt vời với tâm hồn cao thượng và lòng tốt. 
+                    Ngày 20/10 này, tôi gửi lời chúc tốt đẹp nhất: chúc bạn luôn mạnh mẽ, 
+                    luôn tỏa sáng và luôn được yêu thương. Bạn xứng đáng có tất cả những điều tốt đẹp! 🌺💕
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <button class="nav-button prev" onclick="changeSlide(-1)">❮</button>
+        <button class="nav-button next" onclick="changeSlide(1)">❯</button>
+
+        <!-- <CHANGE> Dots navigation updated for 6 slides -->
+        <div class="dots-container">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot" onclick="goToSlide(4)"></div>
+            <div class="dot" onclick="goToSlide(5)"></div>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-player">
+            <audio controls autoplay>
+                <source src="music/background-music.mp3" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ audio.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            
+            // Hide placeholder if image exists
+            const img = slides[n].querySelector('img');
+            const placeholder = slides[n].querySelector('.placeholder-text');
+            if (img && img.complete && img.naturalHeight !== 0) {
+                placeholder.style.display = 'none';
+            }
+            
+            createSparkles(n);
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        function createSparkles(slideIndex) {
+            const sparklesContainer = document.getElementById(`sparkles-${slideIndex}`);
+            if (!sparklesContainer) return;
+            
+            sparklesContainer.innerHTML = '';
+            
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+                sparkle.style.background = ['#fff', '#ffb6d9', '#ff69b4'][Math.floor(Math.random() * 3)];
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // <CHANGE> Auto-play audio on page load with fallback
+        window.addEventListener('load', () => {
+            const audio = document.querySelector('audio');
+            if (audio) {
+                audio.muted = false;
+                audio.volume = 1;
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log('Autoplay blocked, trying with user interaction');
+                    });
+                }
+            }
+        });
+
+        // <CHANGE> Play audio on first user interaction as fallback
+        function playAudioOnInteraction() {
+            const audio = document.querySelector('audio');
+            if (audio && audio.paused) {
+                audio.muted = false;
+                audio.play().catch(e => console.log('Play failed:', e));
+            }
+            document.removeEventListener('click', playAudioOnInteraction);
+            document.removeEventListener('keydown', playAudioOnInteraction);
+            document.removeEventListener('touchstart', playAudioOnInteraction);
+        }
+
+        document.addEventListener('click', playAudioOnInteraction);
+        document.addEventListener('keydown', playAudioOnInteraction);
+        document.addEventListener('touchstart', playAudioOnInteraction);
+
+        // Added function to unmute audio on first user interaction
+        function unmuteAudio() {
+            const audio = document.querySelector('audio');
+            if (audio) {
+                audio.muted = false;
+                document.removeEventListener('click', unmuteAudio);
+                document.removeEventListener('keydown', unmuteAudio);
+            }
+        }
+
+        // Allow user to unmute by clicking or pressing any key
+        document.addEventListener('click', unmuteAudio);
+        document.addEventListener('keydown', unmuteAudio);
+
+        // Auto-create confetti on slide change
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.background = ['#ff69b4', '#ff1493', '#ffb6d9', '#fff'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Create confetti when changing slides
+        const originalChangeSlide = changeSlide;
+        changeSlide = function(direction) {
+            originalChangeSlide(direction);
+            createConfetti();
+        };
+    </script>
+</body>
+</html>
